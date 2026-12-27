@@ -216,5 +216,74 @@ function copyResult() {
 }
 </script>
 
+
+<section class="card" id="ai-decoder">
+  <h2>🧠 Vision AI Decoder</h2>
+  <p>Upload an image to explore and understand it.</p>
+
+  <input
+    type="file"
+    id="decoderImage"
+    accept="image/*"
+    onchange="previewDecoderImage()"
+    style="width:100%;margin:20px 0;color:white;"
+  >
+
+  <img
+    id="decoderPreview"
+    alt="Selected image preview"
+    style="display:none;width:100%;max-height:300px;
+    object-fit:contain;border-radius:12px;margin:15px 0;"
+  >
+
+  <button onclick="analyzeDecoderImage()">
+    🔍 Analyze Image
+  </button>
+
+  <p id="decoderStatus"></p>
+
+  <div id="decoderResult"
+    style="background:#071426;padding:15px;
+    border-radius:10px;margin-top:15px;">
+    Your AI analysis will appear here.
+  </div>
+</section>
+
+<script>
+function previewDecoderImage() {
+  const file = document.getElementById("decoderImage").files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  const preview = document.getElementById("decoderPreview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  document.getElementById("decoderStatus").innerText =
+    "Image selected successfully!";
+}
+
+function analyzeDecoderImage() {
+  const file = document.getElementById("decoderImage").files[0];
+
+  if (!file) {
+    alert("Please upload an image first.");
+    return;
+  }
+
+  document.getElementById("decoderStatus").innerText =
+    "Image ready for AI analysis.";
+
+  document.getElementById("decoderResult").innerText =
+    "Image uploaded successfully. AI analysis engine will be connected in the next development stage.";
+}
+</script>
+
+
 </body>
 </html>
