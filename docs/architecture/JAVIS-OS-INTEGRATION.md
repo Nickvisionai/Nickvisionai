@@ -1,6 +1,6 @@
 # Vision Humanity AI + JAVIS OS Integration Architecture
 
-Status: proposal / architecture baseline (no runtime integration enabled yet).
+Status: Phase 2 mock backend prototype committed on `integration/javis-os-architecture`; live JAVIS integration remains disabled.
 
 ## 1. Goals
 
@@ -62,9 +62,9 @@ JAVIS OS is not called directly from browser JavaScript. The VHA backend is the 
 
 Human-to-animal signal generation, if later explored, must be clearly marked experimental, species-aware and welfare-first; never claim guaranteed communication.
 
-## 5. API contract (proposed, not implemented)
+## 5. API contract (mock prototype implemented; production contract still pending)
 
-All endpoints are on the VHA backend, not exposed directly by JAVIS.
+All endpoints are on the VHA backend, not exposed directly by JAVIS. The current implementation is a local mock only; it does not contact JAVIS or an external AI provider.
 
 - `GET /api/integrations/javis/health` — returns configured/connected status without leaking internal hostnames or secrets.
 - `POST /api/ai/tasks` — accepts `{ "capability": "...", "input": {...} }`; validates capability and payload size, authenticates user, applies rate limits and creates a task.
@@ -95,11 +95,11 @@ Before any production connection:
 
 ## 8. Phased implementation
 
-**Phase 0 — Architecture (this change):** document trust boundaries, agent responsibilities, proposed API and security gates.
+**Phase 0 — Architecture: complete.** Trust boundaries, agent responsibilities, proposed API and security gates are documented.
 
-**Phase 1 — Repository and runtime discovery:** inspect the full VHA repository and the exact JAVIS release/source; identify the actual backend entry points, auth model, task APIs and supported isolation mechanism. No code assumptions.
+**Phase 1 — Repository and runtime discovery: initial inspection complete.** The uploaded JAVIS source archive is version `0.814.0`. It contains FastAPI routes, agent/workflow runtimes, a background task queue and API-token scopes (`full`, `chat`, `sync`). The precise supported external task-invocation contract and least-privilege integration path still require verification; no direct JAVIS call has been implemented.
 
-**Phase 2 — Local adapter prototype:** implement a backend-only adapter with mocked JAVIS responses first; add tests and configuration flags. No production credentials.
+**Phase 2 — Local adapter prototype: initial mock implementation committed.** Added `backend/app/main.py`, `backend/requirements.txt`, `backend/tests/test_api.py` and `backend/README.md`. The API has a fixed capability allow-list, API-key guard, bounded JSON input, mock task submission/status and a mock JAVIS health response. Tests are authored but have not yet been executed in a verified runtime. No production credentials or JAVIS connection are used.
 
 **Phase 3 — Private JAVIS connection:** connect only the translator agent in a local/private environment; verify authentication, isolation, logging and failure handling.
 
@@ -119,6 +119,6 @@ Before any production connection:
 
 ## 10. Known unknowns to resolve
 
-- VHA repository currently appears to contain only `index.html` and `style.css`; confirm whether other backend code lives elsewhere.
+- The VHA repository now also contains an initial `backend/` mock prototype on this integration branch; deployment topology and production user authentication remain unspecified.
 - JAVIS archive README describes a self-hosted agent platform, but its precise stable API/auth contract must be verified against the actual installed version before implementation.
 - Hosting domain, backend runtime, user-account model, expected traffic and data-retention requirements are not yet specified.
